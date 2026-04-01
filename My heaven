@@ -1,0 +1,324 @@
+٠<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+/* لودينج */
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+}
+
+/* مربعات */
+.box{
+    background:#111;
+    margin:20px;
+    padding:20px;
+    border-radius:15px;
+}
+
+/* مسافات */
+.space{
+    margin:40px 0;
+}
+
+/* صور */
+.gallery img{
+    width:90%;
+    margin:10px 0;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* زوم */
+#imgModal{
+    display:none;
+    position:fixed;
+    z-index:999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+}
+
+#imgModal img{
+    margin-top:50px;
+    width:90%;
+}
+
+/* كروت */
+.flip-card{
+    display:inline-block;
+    width:120px;
+    height:120px;
+    margin:10px;
+    perspective:1000px;
+}
+.inner{
+    width:100%;
+    height:100%;
+    transition:0.6s;
+    transform-style:preserve-3d;
+}
+.flip-card.active .inner{
+    transform:rotateY(180deg);
+}
+.front, .back{
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:10px;
+    backface-visibility:hidden;
+}
+.back{
+    transform:rotateY(180deg);
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="loading">جار التحميل...</div>
+
+<div id="passwordPage" style="display:none">
+<h3>جاهزه 🤔</h3>
+<input type="password" id="pass">
+<br><br>
+<button onclick="checkPass()">دخول</button>
+</div>
+
+<div id="main" style="display:none">
+
+<div class="box">ثانيه واحده 😂🥰</div>
+
+
+
+<div class="box">بحبك يا جنتي ✨😘</div>
+
+
+
+<div class="boxيوم معرفتك يوم ولادي بجد   ❤️</div>
+
+
+<div class="box">اول يوم اتقابلنا فيه ❤️<br>لسه مشوفتكيش 😂😂</div>
+
+
+
+<div class="box">بدايت عمري معاكي 💫</div>let start = new Date("2026-02-19");
+
+setInterval(() => {
+let now = new Date();
+
+let years = now.getFullYear() - start.getFullYear();
+let months = now.getMonth() - start.getMonth();
+let days = now.getDate() - start.getDate();
+
+if (days < 0) {
+months--;
+let prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+days += prevMonth.getDate();
+}
+
+if (months < 0) {
+years--;
+months += 12;
+}
+
+let diff = now - start;
+let sec = Math.floor(diff / 1000) % 60;
+let min = Math.floor(diff / 60000) % 60;
+let hr = Math.floor(diff / 3600000) % 24;
+
+document.getElementById("counter").innerHTML =
+"هيفضل شغال طول محنا مع بعض ❤️<br>" +
+years + " yr " +
+months + " mo " +
+days + " day " +
+hr + " hr " +
+min + " min " +
+sec + " sec";
+
+}, 1000);
+
+
+
+<div class="box" id="counter"></div>
+
+<div class="space"></div>
+
+<div class="box">اقفي شويه متجريش 😏</div>
+
+
+
+<div class="box">بحبك يا نور عيني 😘</div>
+
+
+<div class="box">بعشقك يا شبر ونص 😂✨</div>
+
+<div class="box">مفيش برسيم ها 😂😂😂</div>
+
+<div class="box">محبتش قدك 🥰</div>
+
+
+<div class="space"></div>
+
+<div class="box">دوسي علي الكروت 🤩</div>
+
+
+<!-- كروت -->
+<div class="flip-card" onclick="flip(this)">
+<div class="inner">
+<div class="front" الاول اهوووو>اضغط</div>
+<div class="back">محبتش 😉</div>
+</div>
+</div>
+
+<div class="flip-card" onclick="flip(this)">
+<div class="inner">
+<div class="front">اضغط</div>
+<div class="back">ولا هحب 🥰</div>
+</div>
+</div>
+
+<div class="flip-card" onclick="flip(this)">
+<div class="inner">
+<div class="front">اضغط</div>
+<div class="back">قدك 🌚</div>
+</div>
+</div>
+
+<div class="flip-card" onclick="flip(this)">
+<div class="inner">
+<div class="front">اضغط</div>
+<div class="back">يا نور عيني 🙈</div>
+</div>
+</div>
+
+<div class="space"></div>
+
+<div class="box">حياتي باختصار هنا 😉🥰</div>
+
+<!-- صور -->
+<div class="gallery">
+<img src="photo1.jpg" onclick="openImg(this)">
+<img src="photo2.jpg" onclick="openImg(this)">
+
+</div>
+
+<!-- زوم -->
+<div id="imgModal" onclick="closeImg()">
+<img id="modalImg">
+</div>
+
+<div class="space"></div>
+
+<div class="box">🙋😂♥️ لسه مخلصتش دوسي هنا 🔒</div>
+<button onclick="openMsg()">افتح</button>
+
+<div id="final" style="display:none" class="box">
+<h2>جنه</h2>
+<p>
+أنا محبتش ولا هحب قدك ❤️  
+بحبك اوي بجد ❤️
+</p>
+<button onclick="closeMsg()">اغلاق</button>
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="song.mp3">
+</audio>
+
+<script>
+
+/* لودينج */
+setTimeout(()=>{
+document.getElementById("loading").style.display="none";
+document.getElementById("passwordPage").style.display="block";
+},1000);
+
+/* باسورد */
+function checkPass(){
+let p=document.getElementById("pass").value;
+if(p.toLowerCase()=="love"){
+document.getElementById("passwordPage").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("music").play();
+}else{
+alert("غلط");
+}
+}
+
+/* كروت */
+function flip(el){
+el.classList.toggle("active");
+}
+
+/* زوم صور */
+function openImg(img){
+document.getElementById("imgModal").style.display="block";
+document.getElementById("modalImg").src=img.src;
+}
+function closeImg(){
+document.getElementById("imgModal").style.display="none";
+}
+
+/* رسالة */
+function openMsg(){
+document.getElementById("final").style.display="block";
+}
+function closeMsg(){
+document.getElementById("final").style.display="none";
+}
+
+/* عداد */
+let start=new Date("2026-02-19");
+setInterval(()=>{
+let now=new Date();
+let diff=now-start;
+
+let sec=Math.floor(diff/1000)%60;
+let min=Math.floor(diff/60000)%60;
+let hr=Math.floor(diff/3600000)%24;
+let day=Math.floor(diff/86400000);
+
+document.getElementById("counter").innerHTML=
+},1000);
+
+/* وقف الأغنية لو خرجت */
+document.addEventListener("visibilitychange", function() {
+if(document.hidden){
+document.getElementById("music").pause();
+}else{
+document.getElementById("music").play();
+}
+});
+
+</script>
+
+</body>
+</html>
